@@ -4,7 +4,7 @@ import {
   TouchableOpacity, Platform, StatusBar, Switch, Alert, Modal, TextInput, ActivityIndicator
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 import i18n from '../../i18n';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { MOCK_USER } from '../../utils/mockData';
@@ -34,7 +34,7 @@ const SettingRow = ({ icon, label, value, onPress, showChevron = true }: {
 export const MoreScreen = () => {
   const { t } = useTranslation();
   const { user, profile, stats, setPremium, signOut, updateProfile } = useUserStore();
-  
+
   const [isEditing, setIsEditing] = React.useState(false);
   const [newName, setNewName] = React.useState(profile?.full_name || '');
   const [isSaving, setIsSaving] = React.useState(false);
@@ -42,7 +42,7 @@ export const MoreScreen = () => {
   const displayUser = {
     name: profile?.full_name || user?.email?.split('@')[0] || 'User',
     email: user?.email || '',
-    avatarInitials: profile?.full_name 
+    avatarInitials: profile?.full_name
       ? profile.full_name.split(' ').map(n => n[0]).join('').toUpperCase()
       : user?.email?.[0].toUpperCase() || 'U',
     stats: stats || { workouts: 0, minutes: 0, streak: 0, best: 0 }
@@ -105,7 +105,7 @@ export const MoreScreen = () => {
             <Text style={styles.userName}>{displayUser.name}</Text>
             <Text style={styles.userEmail}>{displayUser.email}</Text>
           </View>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.editBtn}
             onPress={() => {
               setNewName(profile?.full_name || '');
@@ -170,10 +170,10 @@ export const MoreScreen = () => {
         {/* Settings Sections */}
         <Text style={styles.sectionTitle}>{t('more.preferences')}</Text>
         <View style={styles.settingsCard}>
-          <SettingRow 
-            icon="language" 
-            label={t('more.language')} 
-            value={i18n.language.toUpperCase()} 
+          <SettingRow
+            icon="language"
+            label={t('more.language')}
+            value={i18n.language.toUpperCase()}
             onPress={handleLanguagePress}
           />
           <SettingRow icon="moon-outline" label={t('more.dark_mode')} value="Light" />
@@ -191,7 +191,7 @@ export const MoreScreen = () => {
           <View style={styles.modalOverlay}>
             <View style={styles.modalContent}>
               <Text style={styles.modalTitle}>Modifier le profil</Text>
-              
+
               <View style={styles.inputBox}>
                 <Text style={styles.inputLabel}>Nom Complet</Text>
                 <TextInput
@@ -205,14 +205,14 @@ export const MoreScreen = () => {
               </View>
 
               <View style={styles.modalButtons}>
-                <TouchableOpacity 
-                  style={[styles.modalBtn, styles.cancelBtn]} 
+                <TouchableOpacity
+                  style={[styles.modalBtn, styles.cancelBtn]}
                   onPress={() => setIsEditing(false)}
                 >
                   <Text style={styles.cancelBtnText}>{t('common.cancel')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity 
-                  style={[styles.modalBtn, styles.saveBtn]} 
+                <TouchableOpacity
+                  style={[styles.modalBtn, styles.saveBtn]}
                   onPress={handleSaveProfile}
                   disabled={isSaving}
                 >

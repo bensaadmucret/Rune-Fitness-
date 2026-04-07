@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { 
-  View, Text, StyleSheet, TextInput, 
+import {
+  View, Text, StyleSheet, TextInput,
   TouchableOpacity, SafeAreaView, KeyboardAvoidingView,
-  Platform, Alert, ActivityIndicator 
+  Platform, Alert, ActivityIndicator
 } from 'react-native';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { supabase } from '../../services/supabase';
@@ -43,7 +43,7 @@ export const LoginScreen = ({ navigation }: any) => {
         style={styles.gradient}
       >
         <SafeAreaView style={styles.safe}>
-          <KeyboardAvoidingView 
+          <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={styles.content}
           >
@@ -84,10 +84,10 @@ export const LoginScreen = ({ navigation }: any) => {
                   secureTextEntry={!showPassword}
                 />
                 <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                  <Ionicons 
-                    name={showPassword ? "eye-off-outline" : "eye-outline"} 
-                    size={20} 
-                    color={COLORS.darkGray} 
+                  <Ionicons
+                    name={showPassword ? "eye-off-outline" : "eye-outline"}
+                    size={20}
+                    color={COLORS.darkGray}
                   />
                 </TouchableOpacity>
               </View>

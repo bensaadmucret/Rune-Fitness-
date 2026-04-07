@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Platform, StatusBar, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 import { Button } from '../../components/common/Button';
 import { useUserStore } from '../../store/userStore';
 import { scheduleService, ScheduledWorkout } from '../../services/scheduleService';
@@ -13,7 +13,7 @@ import { Alert, ActivityIndicator } from 'react-native';
 export const ScheduleScreen = ({ navigation }: any) => {
   const { t } = useTranslation();
   const userId = useUserStore(state => state.user?.id);
-  
+
   const [selectedDate, setSelectedDate] = React.useState(new Date());
   const [scheduledWorkouts, setScheduledWorkouts] = React.useState<ScheduledWorkout[]>([]);
   const [isLoading, setIsLoading] = React.useState(false);
@@ -84,11 +84,11 @@ export const ScheduleScreen = ({ navigation }: any) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-           <Ionicons name="chevron-back" size={24} color={COLORS.text} />
+          <Ionicons name="chevron-back" size={24} color={COLORS.text} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.monthPill}>
-           <Ionicons name="calendar-outline" size={16} color={COLORS.text} />
-           <Text style={styles.monthText}>{t('schedule.october')}</Text>
+          <Ionicons name="calendar-outline" size={16} color={COLORS.text} />
+          <Text style={styles.monthText}>{t('schedule.october')}</Text>
         </TouchableOpacity>
         <View style={styles.headerIcons}>
           <TouchableOpacity style={styles.iconBtn}><Ionicons name="add" size={24} color={COLORS.text} /></TouchableOpacity>
@@ -104,24 +104,24 @@ export const ScheduleScreen = ({ navigation }: any) => {
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.dateSelector}>
           {weekDays.map((d, index) => (
-             <View key={index} style={styles.dateCol}>
-               <Text style={styles.dayStr}>{d.day}</Text>
-               <TouchableOpacity 
-                 onPress={() => setSelectedDate(d.fullDate)}
-                 style={[
-                   styles.dateCircle, 
-                   d.active && styles.dateCircleActive
-                 ]}
-                >
-                 <Text style={[styles.dateNum, d.active && { color: '#000' }]}>{d.num}</Text>
-               </TouchableOpacity>
-             </View>
+            <View key={index} style={styles.dateCol}>
+              <Text style={styles.dayStr}>{d.day}</Text>
+              <TouchableOpacity
+                onPress={() => setSelectedDate(d.fullDate)}
+                style={[
+                  styles.dateCircle,
+                  d.active && styles.dateCircleActive
+                ]}
+              >
+                <Text style={[styles.dateNum, d.active && { color: '#000' }]}>{d.num}</Text>
+              </TouchableOpacity>
+            </View>
           ))}
         </ScrollView>
 
         <View style={styles.scheduleHeader}>
-           <Text style={styles.scheduleTitle}>{t('schedule.weekly')}</Text>
-           <Text style={styles.scheduleCount}>{scheduledWorkouts.length} {t('schedule.classes')}</Text>
+          <Text style={styles.scheduleTitle}>{t('schedule.weekly')}</Text>
+          <Text style={styles.scheduleCount}>{scheduledWorkouts.length} {t('schedule.classes')}</Text>
         </View>
 
         {isLoading ? (
@@ -154,7 +154,7 @@ export const ScheduleScreen = ({ navigation }: any) => {
       </ScrollView>
 
       <View style={styles.fabContainer}>
-         <Button title={t('schedule.add_btn')} onPress={handleAddSchedule} style={styles.fabBtn} />
+        <Button title={t('schedule.add_btn')} onPress={handleAddSchedule} style={styles.fabBtn} />
       </View>
     </SafeAreaView>
   );
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
   },
   fabContainer: {
     position: 'absolute',
-    bottom: 120, 
+    bottom: 120,
     width: '100%',
     paddingHorizontal: SPACING.lg,
   },

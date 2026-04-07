@@ -6,7 +6,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 import { MOCK_CATEGORIES, getWorkoutsByCategory, Workout } from '../../utils/mockData';
 
 export const CategoryDetailScreen = ({ route, navigation }: any) => {

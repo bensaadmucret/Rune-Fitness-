@@ -11,7 +11,7 @@ import { MoreScreen } from '../features/premium/MoreScreen';
 
 const Tab = createBottomTabNavigator();
 
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../node_modules/react-i18next';
 
 export const AppNavigator = () => {
   const { t } = useTranslation();
@@ -41,9 +41,9 @@ export const AppNavigator = () => {
         }
       }}
     >
-      <Tab.Screen 
-        name="Home" 
-        component={DashboardScreen} 
+      <Tab.Screen
+        name="Home"
+        component={DashboardScreen}
         options={{
           tabBarLabel: t('tabs.home'),
           tabBarIcon: ({ color, size }) => (
@@ -51,9 +51,9 @@ export const AppNavigator = () => {
           )
         }}
       />
-      <Tab.Screen 
-        name="Explore" 
-        component={ExploreScreen} 
+      <Tab.Screen
+        name="Explore"
+        component={ExploreScreen}
         options={{
           tabBarLabel: t('tabs.explore'),
           tabBarIcon: ({ color, size }) => (
@@ -61,9 +61,9 @@ export const AppNavigator = () => {
           )
         }}
       />
-      <Tab.Screen 
-        name="Activity" 
-        component={ScheduleScreen} 
+      <Tab.Screen
+        name="Activity"
+        component={ScheduleScreen}
         options={{
           tabBarLabel: t('tabs.activity'),
           tabBarIcon: ({ color, size }) => (
@@ -71,9 +71,9 @@ export const AppNavigator = () => {
           )
         }}
       />
-      <Tab.Screen 
-        name="Rune-AI" 
-        component={RuneAIScreen} 
+      <Tab.Screen
+        name="Rune-AI"
+        component={RuneAIScreen}
         options={{
           tabBarLabel: t('tabs.runeai'),
           tabBarIcon: ({ color, size }) => (
@@ -81,9 +81,9 @@ export const AppNavigator = () => {
           )
         }}
       />
-      <Tab.Screen 
-        name="More" 
-        component={MoreScreen} 
+      <Tab.Screen
+        name="More"
+        component={MoreScreen}
         options={{
           tabBarLabel: t('tabs.more'),
           tabBarIcon: ({ color, size }) => (

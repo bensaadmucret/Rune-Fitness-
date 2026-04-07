@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 import { Button } from '../../components/common/Button';
 import { getWorkoutById } from '../../utils/mockData';
 import { useUserStore } from '../../store/userStore';
@@ -21,7 +21,7 @@ export const WorkoutDetailScreen = ({ route, navigation }: any) => {
 
   if (!workout) {
     return (
-      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>  
+      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
         <Text style={{ color: COLORS.text, fontSize: 18 }}>{t('workout_detail.not_found')}</Text>
       </View>
     );
@@ -53,7 +53,7 @@ export const WorkoutDetailScreen = ({ route, navigation }: any) => {
 
       // 3. Feedback
       Alert.alert(
-        t('common.success'), 
+        t('common.success'),
         t('workout_detail.logged_success'),
         [{ text: 'OK', onPress: () => navigation.goBack() }]
       );
@@ -113,7 +113,7 @@ export const WorkoutDetailScreen = ({ route, navigation }: any) => {
               <Text style={styles.tagText}>{tag}</Text>
             </View>
           ))}
-          <View style={[styles.tag, { backgroundColor: COLORS.text }]}>  
+          <View style={[styles.tag, { backgroundColor: COLORS.text }]}>
             <Text style={[styles.tagText, { color: '#FFF' }]}>{workout.type}</Text>
           </View>
         </View>

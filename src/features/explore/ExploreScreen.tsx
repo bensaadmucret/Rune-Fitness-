@@ -5,13 +5,13 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { MOCK_CATEGORIES } from '../../utils/mockData';
 import { useUserStore } from '../../store/userStore';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 
 export const ExploreScreen = ({ navigation }: any) => {
   const { t } = useTranslation();
   const { profile, user } = useUserStore();
 
-  const initials = profile?.full_name 
+  const initials = profile?.full_name
     ? profile.full_name.split(' ').map((n: string) => n[0]).join('').toUpperCase()
     : user?.email?.[0].toUpperCase() || 'U';
 
@@ -30,7 +30,7 @@ export const ExploreScreen = ({ navigation }: any) => {
           <TouchableOpacity style={styles.iconBtn}>
             <Ionicons name="notifications-outline" size={24} color={COLORS.text} />
           </TouchableOpacity>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.avatar}
             onPress={() => navigation.navigate('More')}
           >
@@ -47,23 +47,23 @@ export const ExploreScreen = ({ navigation }: any) => {
             activeOpacity={0.85}
             onPress={() => handleCategoryPress(item.id)}
           >
-            <LinearGradient 
-              colors={item.gradient} 
+            <LinearGradient
+              colors={item.gradient}
               style={styles.imagePlaceholder}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
             >
-               <Ionicons name={item.icon as any} size={40} color="#FFFFFF" />
+              <Ionicons name={item.icon as any} size={40} color="#FFFFFF" />
             </LinearGradient>
             <View style={styles.cardContent}>
-               <Text style={styles.cardTitle}>{item.title}</Text>
-               <Text style={styles.cardCount}>{item.count}</Text>
-               {item.isPremium && (
-                 <View style={styles.proBadge}>
-                   <Ionicons name="diamond" size={10} color={COLORS.text} />
-                   <Text style={styles.proText}>PRO</Text>
-                 </View>
-               )}
+              <Text style={styles.cardTitle}>{item.title}</Text>
+              <Text style={styles.cardCount}>{item.count}</Text>
+              {item.isPremium && (
+                <View style={styles.proBadge}>
+                  <Ionicons name="diamond" size={10} color={COLORS.text} />
+                  <Text style={styles.proText}>PRO</Text>
+                </View>
+              )}
             </View>
             <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginRight: SPACING.md }} />
           </TouchableOpacity>

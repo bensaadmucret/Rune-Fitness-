@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { Button } from '../../components/common/Button';
 import { useUserStore } from '../../store/userStore';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 
 export const RuneAIScreen = ({ navigation }: any) => {
   const { t } = useTranslation();
@@ -15,8 +15,8 @@ export const RuneAIScreen = ({ navigation }: any) => {
   if (!isPremium) {
     return (
       <SafeAreaView style={styles.container}>
-        <LinearGradient 
-          colors={['#111827', '#1F2937', '#030712']} 
+        <LinearGradient
+          colors={['#111827', '#1F2937', '#030712']}
           style={styles.premiumBox}
         >
           <View style={styles.iconContainer}>
@@ -27,24 +27,24 @@ export const RuneAIScreen = ({ navigation }: any) => {
             {t('ai.marketing_desc')}
           </Text>
           <View style={styles.featureList}>
-             <View style={styles.featureRow}>
-               <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
-               <Text style={styles.featureText}>{t('ai.feature_smart')}</Text>
-             </View>
-             <View style={styles.featureRow}>
-               <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
-               <Text style={styles.featureText}>{t('ai.feature_recovery')}</Text>
-             </View>
-             <View style={styles.featureRow}>
-               <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
-               <Text style={styles.featureText}>{t('ai.feature_unlimited')}</Text>
-             </View>
+            <View style={styles.featureRow}>
+              <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
+              <Text style={styles.featureText}>{t('ai.feature_smart')}</Text>
+            </View>
+            <View style={styles.featureRow}>
+              <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
+              <Text style={styles.featureText}>{t('ai.feature_recovery')}</Text>
+            </View>
+            <View style={styles.featureRow}>
+              <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
+              <Text style={styles.featureText}>{t('ai.feature_unlimited')}</Text>
+            </View>
           </View>
-          
-          <Button 
+
+          <Button
             title={t('premium.upgrade')}
-            onPress={() => navigation?.navigate('Paywall')} 
-            style={styles.proButton} 
+            onPress={() => navigation?.navigate('Paywall')}
+            style={styles.proButton}
             textStyle={styles.proButtonText}
           />
         </LinearGradient>
@@ -59,11 +59,11 @@ export const RuneAIScreen = ({ navigation }: any) => {
         <Ionicons name="sparkles" size={24} color={COLORS.primary} />
       </View>
       <ScrollView contentContainerStyle={styles.chatContent}>
-         <View style={styles.aiBubble}>
-           <Text style={styles.aiText}>
-             {t('ai.ai_greeting')} {t('ai.equipment_ask')}
-           </Text>
-         </View>
+        <View style={styles.aiBubble}>
+          <Text style={styles.aiText}>
+            {t('ai.ai_greeting')} {t('ai.equipment_ask')}
+          </Text>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

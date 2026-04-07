@@ -6,14 +6,14 @@ import { ProgressBar } from '../../components/common/ProgressBar';
 import { Button } from '../../components/common/Button';
 import { useUserStore } from '../../store/userStore';
 import { MOCK_WORKOUTS } from '../../utils/mockData';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 
 export const DashboardScreen = ({ navigation }: any) => {
   const { t } = useTranslation();
   const { profile, user } = useUserStore();
   const isPremium = profile?.is_premium || false;
 
-  const initials = profile?.full_name 
+  const initials = profile?.full_name
     ? profile.full_name.split(' ').map(n => n[0]).join('').toUpperCase()
     : user?.email?.[0].toUpperCase() || 'U';
 
@@ -27,7 +27,7 @@ export const DashboardScreen = ({ navigation }: any) => {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        
+
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.logoContainer}>
@@ -41,7 +41,7 @@ export const DashboardScreen = ({ navigation }: any) => {
             <TouchableOpacity style={styles.iconBtn}>
               <Ionicons name="notifications-outline" size={24} color={COLORS.text} />
             </TouchableOpacity>
-            <TouchableOpacity 
+            <TouchableOpacity
               style={styles.avatar}
               onPress={() => navigation.navigate('More')}
             >
@@ -98,10 +98,10 @@ export const DashboardScreen = ({ navigation }: any) => {
                     <Text key={i} style={styles.cardTag}>• {tag}</Text>
                   ))}
                 </View>
-                <Button 
-                  title={workout.isPremium && !isPremium ? t('premium.unlock_pro') : t('dashboard.start_workout')} 
+                <Button
+                  title={workout.isPremium && !isPremium ? t('premium.unlock_pro') : t('dashboard.start_workout')}
                   onPress={() => handleWorkoutPress(workout.id)}
-                  style={styles.cardButton} 
+                  style={styles.cardButton}
                   textStyle={styles.cardButtonText}
                 />
               </View>

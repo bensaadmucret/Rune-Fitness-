@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, Alert, SafeAreaView, TouchableOpacity, ScrollVi
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Button } from '../../components/common/Button';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { useUserStore } from '../../store/userStore';
 
@@ -85,8 +85,8 @@ export const PaywallScreen = ({ navigation }: any) => {
         style={styles.gradient}
       >
         <SafeAreaView style={styles.safe}>
-          <TouchableOpacity 
-            style={styles.closeBtn} 
+          <TouchableOpacity
+            style={styles.closeBtn}
             onPress={() => navigation.goBack()}
           >
             <Ionicons name="close" size={24} color="#FFF" />

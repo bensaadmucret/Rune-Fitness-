@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { 
-  View, Text, StyleSheet, TextInput, 
+import {
+  View, Text, StyleSheet, TextInput,
   TouchableOpacity, SafeAreaView, KeyboardAvoidingView,
   Platform, Alert, ScrollView
 } from 'react-native';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../node_modules/react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { supabase } from '../../services/supabase';
@@ -26,9 +26,9 @@ export const SignUpScreen = ({ navigation }: any) => {
     }
 
     setLoading(true);
-    const { 
-      data: { session }, 
-      error 
+    const {
+      data: { session },
+      error
     } = await supabase.auth.signUp({
       email,
       password,
@@ -50,7 +50,7 @@ export const SignUpScreen = ({ navigation }: any) => {
       Alert.alert('Verify Email', 'Please check your email to confirm your registration.');
       navigation.navigate('Login');
     }
-    
+
     setLoading(false);
   };
 
@@ -61,14 +61,14 @@ export const SignUpScreen = ({ navigation }: any) => {
         style={styles.gradient}
       >
         <SafeAreaView style={styles.safe}>
-          <TouchableOpacity 
-            style={styles.backBtn} 
+          <TouchableOpacity
+            style={styles.backBtn}
             onPress={() => navigation.goBack()}
           >
             <Ionicons name="chevron-back" size={24} color="#FFF" />
           </TouchableOpacity>
 
-          <KeyboardAvoidingView 
+          <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={{ flex: 1 }}
           >
@@ -123,10 +123,10 @@ export const SignUpScreen = ({ navigation }: any) => {
                     secureTextEntry={!showPassword}
                   />
                   <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                    <Ionicons 
-                      name={showPassword ? "eye-off-outline" : "eye-outline"} 
-                      size={20} 
-                      color={COLORS.darkGray} 
+                    <Ionicons
+                      name={showPassword ? "eye-off-outline" : "eye-outline"}
+                      size={20}
+                      color={COLORS.darkGray}
                     />
                   </TouchableOpacity>
                 </View>
