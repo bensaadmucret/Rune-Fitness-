@@ -5,9 +5,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { Button } from '../../components/common/Button';
 import { useUserStore } from '../../store/userStore';
+import { useTranslation } from 'react-i18next';
 
 export const RuneAIScreen = ({ navigation }: any) => {
-  const profile = useUserStore((state) => state.profile);
+  const { t } = useTranslation();
+  const profile = useUserStore((state: any) => state.profile);
   const isPremium = profile?.is_premium || false;
 
   if (!isPremium) {
@@ -20,29 +22,27 @@ export const RuneAIScreen = ({ navigation }: any) => {
           <View style={styles.iconContainer}>
             <Ionicons name="sparkles" size={60} color={COLORS.primary} />
           </View>
-          <Text style={styles.marketingTitle}>Unlock Rune-AI</Text>
+          <Text style={styles.marketingTitle}>{t('ai.marketing_title')}</Text>
           <Text style={styles.marketingSubtitle}>
-            Générez vos plannings sur mesure.
-            Votre personal trainer IA construit des entraînements selon vos équipements, le temps imparti et vos objectifs.
+            {t('ai.marketing_desc')}
           </Text>
           <View style={styles.featureList}>
              <View style={styles.featureRow}>
                <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
-               <Text style={styles.featureText}>Smart Weekly Planning</Text>
+               <Text style={styles.featureText}>{t('ai.feature_smart')}</Text>
              </View>
              <View style={styles.featureRow}>
                <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
-               <Text style={styles.featureText}>Adaptive Recovery Tracking</Text>
+               <Text style={styles.featureText}>{t('ai.feature_recovery')}</Text>
              </View>
              <View style={styles.featureRow}>
                <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
-               <Text style={styles.featureText}>Unlimited Premium Programs</Text>
+               <Text style={styles.featureText}>{t('ai.feature_unlimited')}</Text>
              </View>
           </View>
           
           <Button 
-            title="Upgrade to Rune Pro"
-            // Assurez-vous d'avoir 'PaywallScreen' dans la stack navigation
+            title={t('premium.upgrade')}
             onPress={() => navigation?.navigate('Paywall')} 
             style={styles.proButton} 
             textStyle={styles.proButtonText}
@@ -55,14 +55,13 @@ export const RuneAIScreen = ({ navigation }: any) => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Rune-AI</Text>
+        <Text style={styles.headerTitle}>{t('ai.assistant_name')}</Text>
         <Ionicons name="sparkles" size={24} color={COLORS.primary} />
       </View>
       <ScrollView contentContainerStyle={styles.chatContent}>
          <View style={styles.aiBubble}>
            <Text style={styles.aiText}>
-             Bonjour ! Je suis Rune-AI. Prêt à tout casser cette semaine ? 
-             Quels équipements avez-vous à disposition aujourd'hui pour votre séance ?
+             {t('ai.ai_greeting')} {t('ai.equipment_ask')}
            </Text>
          </View>
       </ScrollView>

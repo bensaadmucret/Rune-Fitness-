@@ -6,8 +6,10 @@ import { ProgressBar } from '../../components/common/ProgressBar';
 import { Button } from '../../components/common/Button';
 import { useUserStore } from '../../store/userStore';
 import { MOCK_WORKOUTS } from '../../utils/mockData';
+import { useTranslation } from 'react-i18next';
 
 export const DashboardScreen = ({ navigation }: any) => {
+  const { t } = useTranslation();
   const { profile, user } = useUserStore();
   const isPremium = profile?.is_premium || false;
 
@@ -51,29 +53,29 @@ export const DashboardScreen = ({ navigation }: any) => {
         {/* Stats Row */}
         <View style={styles.statsRow}>
           <View style={styles.statBox}>
-            <Text style={styles.statTitle}>Your Program</Text>
+            <Text style={styles.statTitle}>{t('dashboard.your_program')}</Text>
             <ProgressBar progress={0.75} height={12} style={{ marginVertical: 8 }} />
-            <Text style={styles.statLabel}>3/4 Required Sessions</Text>
+            <Text style={styles.statLabel}>{t('dashboard.sessions_required', { count: 3, total: 4 })}</Text>
           </View>
           <View style={styles.statBox}>
-            <Text style={styles.statTitle}>Check-In</Text>
+            <Text style={styles.statTitle}>{t('dashboard.check_in')}</Text>
             <ProgressBar progress={0.66} color={COLORS.warning} height={12} style={{ marginVertical: 8 }} />
-            <Text style={styles.statLabel}>2/3 Check-In</Text>
+            <Text style={styles.statLabel}>{t('dashboard.checkin_status', { count: 2, total: 3 })}</Text>
           </View>
         </View>
 
         {/* Line Up Section */}
         <View style={styles.lineUpCard}>
-          <Text style={styles.sectionTitle}>How's Your Workout Line-Up !</Text>
+          <Text style={styles.sectionTitle}>{t('dashboard.hows_lineup')}</Text>
           <View style={styles.pillContainer}>
             <View style={styles.pill}>
               <Ionicons name="play-circle" size={16} color={COLORS.primary} />
-              <Text style={styles.pillText}>Conditioning: Body Movement</Text>
+              <Text style={styles.pillText}>{t('dashboard.conditioning_title')}</Text>
               <Ionicons name="close" size={16} color={COLORS.text} />
             </View>
             <View style={styles.pillDark}>
               <Ionicons name="play-circle" size={16} color={COLORS.cardBackground} />
-              <Text style={styles.pillTextDark}>Sonic Meditation</Text>
+              <Text style={styles.pillTextDark}>{t('dashboard.meditation_title')}</Text>
               <Ionicons name="close" size={16} color={COLORS.cardBackground} />
             </View>
           </View>
@@ -97,7 +99,7 @@ export const DashboardScreen = ({ navigation }: any) => {
                   ))}
                 </View>
                 <Button 
-                  title={workout.isPremium && !isPremium ? "Unlock Pro" : "Start Workout"} 
+                  title={workout.isPremium && !isPremium ? t('premium.unlock_pro') : t('dashboard.start_workout')} 
                   onPress={() => handleWorkoutPress(workout.id)}
                   style={styles.cardButton} 
                   textStyle={styles.cardButtonText}

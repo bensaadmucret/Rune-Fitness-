@@ -11,7 +11,11 @@ import { MoreScreen } from '../features/premium/MoreScreen';
 
 const Tab = createBottomTabNavigator();
 
+import { useTranslation } from 'react-i18next';
+
 export const AppNavigator = () => {
+  const { t } = useTranslation();
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -41,6 +45,7 @@ export const AppNavigator = () => {
         name="Home" 
         component={DashboardScreen} 
         options={{
+          tabBarLabel: t('tabs.home'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home" size={24} color={color} />
           )
@@ -50,6 +55,7 @@ export const AppNavigator = () => {
         name="Explore" 
         component={ExploreScreen} 
         options={{
+          tabBarLabel: t('tabs.explore'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="compass" size={24} color={color} />
           )
@@ -59,6 +65,7 @@ export const AppNavigator = () => {
         name="Activity" 
         component={ScheduleScreen} 
         options={{
+          tabBarLabel: t('tabs.activity'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="analytics" size={24} color={color} />
           )
@@ -68,6 +75,7 @@ export const AppNavigator = () => {
         name="Rune-AI" 
         component={RuneAIScreen} 
         options={{
+          tabBarLabel: t('tabs.runeai'),
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons name="robot-outline" size={24} color={color} />
           )
@@ -77,6 +85,7 @@ export const AppNavigator = () => {
         name="More" 
         component={MoreScreen} 
         options={{
+          tabBarLabel: t('tabs.more'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="grid" size={24} color={color} />
           )

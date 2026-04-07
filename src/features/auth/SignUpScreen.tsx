@@ -4,6 +4,7 @@ import {
   TouchableOpacity, SafeAreaView, KeyboardAvoidingView,
   Platform, Alert, ScrollView
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { supabase } from '../../services/supabase';
@@ -11,6 +12,7 @@ import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { Button } from '../../components/common/Button';
 
 export const SignUpScreen = ({ navigation }: any) => {
+  const { t } = useTranslation();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,7 +21,7 @@ export const SignUpScreen = ({ navigation }: any) => {
 
   const handleSignUp = async () => {
     if (!email || !password || !fullName) {
-      Alert.alert('Error', 'Please fill in all fields');
+      Alert.alert(t('common.error'), 'Please fill in all fields');
       return;
     }
 
@@ -72,8 +74,8 @@ export const SignUpScreen = ({ navigation }: any) => {
           >
             <ScrollView contentContainerStyle={styles.content}>
               <View style={styles.header}>
-                <Text style={styles.title}>Create Account</Text>
-                <Text style={styles.subtitle}>Join Rune Fitness today</Text>
+                <Text style={styles.title}>{t('auth.signup')}</Text>
+                <Text style={styles.subtitle}>{t('auth.join_today')}</Text>
               </View>
 
               <View style={styles.form}>
@@ -84,7 +86,7 @@ export const SignUpScreen = ({ navigation }: any) => {
                   </View>
                   <TextInput
                     style={styles.input}
-                    placeholder="Full Name"
+                    placeholder={t('auth.fullname')}
                     placeholderTextColor={COLORS.darkGray}
                     value={fullName}
                     onChangeText={setFullName}
@@ -98,7 +100,7 @@ export const SignUpScreen = ({ navigation }: any) => {
                   </View>
                   <TextInput
                     style={styles.input}
-                    placeholder="Email Address"
+                    placeholder={t('auth.email')}
                     placeholderTextColor={COLORS.darkGray}
                     value={email}
                     onChangeText={setEmail}
@@ -114,7 +116,7 @@ export const SignUpScreen = ({ navigation }: any) => {
                   </View>
                   <TextInput
                     style={styles.input}
-                    placeholder="Password"
+                    placeholder={t('auth.password')}
                     placeholderTextColor={COLORS.darkGray}
                     value={password}
                     onChangeText={setPassword}
@@ -131,23 +133,23 @@ export const SignUpScreen = ({ navigation }: any) => {
 
                 <View style={styles.termsContainer}>
                   <Text style={styles.termsText}>
-                    By signing up, you agree to our{' '}
-                    <Text style={styles.termsLink}>Terms of Service</Text> and{' '}
-                    <Text style={styles.termsLink}>Privacy Policy</Text>
+                    {t('auth.agree_text')}{' '}
+                    <Text style={styles.termsLink}>{t('auth.terms')}</Text> {t('common.and')}{' '}
+                    <Text style={styles.termsLink}>{t('auth.privacy')}</Text>
                   </Text>
                 </View>
 
                 <Button
-                  title={loading ? "Creating Account..." : "Sign Up"}
+                  title={loading ? t('auth.creating_account') : t('auth.signup')}
                   onPress={handleSignUp}
                   disabled={loading}
                   style={styles.signUpBtn}
                 />
 
                 <View style={styles.footer}>
-                  <Text style={styles.footerText}>Already have an account? </Text>
+                  <Text style={styles.footerText}>{t('auth.has_account')} </Text>
                   <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-                    <Text style={styles.loginLink}>Login</Text>
+                    <Text style={styles.loginLink}>{t('auth.login')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>

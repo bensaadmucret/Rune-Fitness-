@@ -5,8 +5,10 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { MOCK_CATEGORIES } from '../../utils/mockData';
 import { useUserStore } from '../../store/userStore';
+import { useTranslation } from 'react-i18next';
 
 export const ExploreScreen = ({ navigation }: any) => {
+  const { t } = useTranslation();
   const { profile, user } = useUserStore();
 
   const initials = profile?.full_name 
@@ -20,7 +22,7 @@ export const ExploreScreen = ({ navigation }: any) => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Explore</Text>
+        <Text style={styles.headerTitle}>{t('tabs.explore')}</Text>
         <View style={styles.headerIcons}>
           <TouchableOpacity style={styles.iconBtn}>
             <Ionicons name="search" size={24} color={COLORS.text} />

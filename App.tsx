@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { StripeProvider } from '@stripe/stripe-react-native';
+import './src/i18n'; // i18n initialization
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { useUserStore } from './src/store/userStore';
 
@@ -16,8 +17,8 @@ export default function App() {
   return (
     <StripeProvider
       publishableKey={stripeKey}
-      merchantIdentifier="merchant.com.velocityfitness" // Required for Apple Pay
-      urlScheme="velocityfitness" // Required for 3D Secure redirect
+      merchantIdentifier="merchant.com.runefitness" // Updated branding
+      urlScheme="runefitness" // Updated branding
     >
       <NavigationContainer>
         <RootNavigator />

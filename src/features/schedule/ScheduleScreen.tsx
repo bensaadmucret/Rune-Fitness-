@@ -2,10 +2,79 @@ import React from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Platform, StatusBar, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/common/Button';
-import { MOCK_SCHEDULE, MOCK_DATES } from '../../utils/mockData';
+import { useUserStore } from '../../store/userStore';
+import { scheduleService, ScheduledWorkout } from '../../services/scheduleService';
+import { generateCurrentWeek, formatDisplayDate, formatDateDB } from '../../utils/dateUtils';
+import { MOCK_WORKOUTS } from '../../utils/mockData';
+import { Alert, ActivityIndicator } from 'react-native';
 
 export const ScheduleScreen = ({ navigation }: any) => {
+  const { t } = useTranslation();
+  const userId = useUserStore(state => state.user?.id);
+  
+  const [selectedDate, setSelectedDate] = React.useState(new Date());
+  const [scheduledWorkouts, setScheduledWorkouts] = React.useState<ScheduledWorkout[]>([]);
+  const [isLoading, setIsLoading] = React.useState(false);
+
+  const weekDays = generateCurrentWeek(selectedDate);
+
+  React.useEffect(() => {
+    if (userId) {
+      loadSchedule();
+    }
+  }, [selectedDate, userId]);
+
+  const loadSchedule = async () => {
+    if (!userId) return;
+    setIsLoading(true);
+    try {
+      const data = await scheduleService.getScheduledWorkouts(userId, formatDateDB(selectedDate));
+      setScheduledWorkouts(data);
+    } catch (error) {
+      console.error('Error loading schedule:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleAddSchedule = () => {
+    if (!userId) {
+      Alert.alert(t('common.error'), t('auth.login_required'));
+      return;
+    }
+
+    // Quick selection of workouts for MVP
+    const options = [
+      { id: 'w1', title: 'Ultimate Dumbbell Burn' },
+      { id: 'w3', title: 'HIIT Cardio Blast' },
+      { id: 'w4', title: 'Sonic Meditation' },
+    ];
+
+    Alert.alert(
+      t('schedule.add_btn'),
+      'Choose a workout to schedule:',
+      [
+        ...options.map(opt => ({
+          text: opt.title,
+          onPress: () => scheduleWorkout(opt.id)
+        })),
+        { text: t('common.cancel'), style: 'cancel' }
+      ]
+    );
+  };
+
+  const scheduleWorkout = async (workoutId: string) => {
+    if (!userId) return;
+    try {
+      await scheduleService.addScheduledWorkout(userId, workoutId, formatDateDB(selectedDate));
+      loadSchedule();
+    } catch (error) {
+      console.error('Error scheduling workout:', error);
+      Alert.alert(t('common.error'), 'Failed to schedule workout.');
+    }
+  };
 
   const handleSchedulePress = (workoutId: string) => {
     navigation.navigate('WorkoutDetail', { workoutId });
@@ -19,7 +88,7 @@ export const ScheduleScreen = ({ navigation }: any) => {
         </TouchableOpacity>
         <TouchableOpacity style={styles.monthPill}>
            <Ionicons name="calendar-outline" size={16} color={COLORS.text} />
-           <Text style={styles.monthText}>October</Text>
+           <Text style={styles.monthText}>{t('schedule.october')}</Text>
         </TouchableOpacity>
         <View style={styles.headerIcons}>
           <TouchableOpacity style={styles.iconBtn}><Ionicons name="add" size={24} color={COLORS.text} /></TouchableOpacity>
@@ -29,55 +98,63 @@ export const ScheduleScreen = ({ navigation }: any) => {
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.titleSection}>
-          <Text style={styles.mainTitle}>Plan Your{'\n'}Workout Schedule{'\n'}Ahead</Text>
-          <Text style={styles.dateSubtitle}>06 October</Text>
+          <Text style={styles.mainTitle}>{t('schedule.title')}</Text>
+          <Text style={styles.dateSubtitle}>{formatDisplayDate(selectedDate)}</Text>
         </View>
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.dateSelector}>
-          {MOCK_DATES.map((d, index) => (
+          {weekDays.map((d, index) => (
              <View key={index} style={styles.dateCol}>
                <Text style={styles.dayStr}>{d.day}</Text>
-               <TouchableOpacity style={[
-                 styles.dateCircle, 
-                 d.active && styles.dateCircleActive,
-                 d.hasWorkout && styles.dateCircleWorkout
-                ]}>
-                 <Text style={styles.dateNum}>{d.num}</Text>
+               <TouchableOpacity 
+                 onPress={() => setSelectedDate(d.fullDate)}
+                 style={[
+                   styles.dateCircle, 
+                   d.active && styles.dateCircleActive
+                 ]}
+                >
+                 <Text style={[styles.dateNum, d.active && { color: '#000' }]}>{d.num}</Text>
                </TouchableOpacity>
              </View>
           ))}
         </ScrollView>
 
         <View style={styles.scheduleHeader}>
-           <Text style={styles.scheduleTitle}>Weekly Schedule</Text>
-           <Text style={styles.scheduleCount}>{MOCK_SCHEDULE.length} Classes</Text>
+           <Text style={styles.scheduleTitle}>{t('schedule.weekly')}</Text>
+           <Text style={styles.scheduleCount}>{scheduledWorkouts.length} {t('schedule.classes')}</Text>
         </View>
 
-        {MOCK_SCHEDULE.map(item => (
-          <TouchableOpacity
-            key={item.id}
-            style={styles.scheduleCard}
-            activeOpacity={0.85}
-            onPress={() => handleSchedulePress(item.workoutId)}
-          >
-             <Image source={item.image} style={styles.cardImage} resizeMode="cover" />
-             <View style={styles.cardInfo}>
-               <View style={styles.typeRow}>
-                 <View style={[styles.typeBadge, { backgroundColor: item.color }]}>
-                   <Text style={[styles.typeText, { color: item.color === COLORS.primary ? '#000' : '#FFF' }]}>{item.type}</Text>
-                 </View>
-                 <Text style={styles.durationText}>{item.duration}</Text>
-               </View>
-               <Text style={styles.classTitle}>{item.title}</Text>
-             </View>
-             <Ionicons name="chevron-forward" size={18} color={COLORS.darkGray} />
-          </TouchableOpacity>
-        ))}
+        {isLoading ? (
+          <ActivityIndicator color={COLORS.primary} style={{ marginTop: 20 }} />
+        ) : scheduledWorkouts.length === 0 ? (
+          <Text style={styles.emptyText}>No workouts scheduled for this day.</Text>
+        ) : (
+          scheduledWorkouts.map(item => (
+            <TouchableOpacity
+              key={item.id}
+              style={styles.scheduleCard}
+              activeOpacity={0.85}
+              onPress={() => handleSchedulePress(item.workout_id)}
+            >
+              {item.workout?.image && <Image source={item.workout.image} style={styles.cardImage} resizeMode="cover" />}
+              <View style={styles.cardInfo}>
+                <View style={styles.typeRow}>
+                  <View style={[styles.typeBadge, { backgroundColor: COLORS.primary }]}>
+                    <Text style={styles.typeText}>{item.workout?.type || 'Workout'}</Text>
+                  </View>
+                  <Text style={styles.durationText}>{item.workout?.duration}</Text>
+                </View>
+                <Text style={styles.classTitle}>{item.workout?.title}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={COLORS.darkGray} />
+            </TouchableOpacity>
+          ))
+        )}
 
       </ScrollView>
 
       <View style={styles.fabContainer}>
-         <Button title="ADD SCHEDULE" onPress={() => {}} style={styles.fabBtn} />
+         <Button title={t('schedule.add_btn')} onPress={handleAddSchedule} style={styles.fabBtn} />
       </View>
     </SafeAreaView>
   );
@@ -228,5 +305,12 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
+  },
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 40,
+    color: COLORS.textSecondary,
+    fontSize: 16,
+    fontStyle: 'italic',
   }
 });

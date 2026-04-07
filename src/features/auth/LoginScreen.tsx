@@ -4,6 +4,7 @@ import {
   TouchableOpacity, SafeAreaView, KeyboardAvoidingView,
   Platform, Alert, ActivityIndicator 
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { supabase } from '../../services/supabase';
@@ -11,6 +12,7 @@ import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { Button } from '../../components/common/Button';
 
 export const LoginScreen = ({ navigation }: any) => {
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -18,7 +20,7 @@ export const LoginScreen = ({ navigation }: any) => {
 
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert('Error', 'Please fill in all fields');
+      Alert.alert(t('common.error'), 'Please fill in all fields');
       return;
     }
 
@@ -29,7 +31,7 @@ export const LoginScreen = ({ navigation }: any) => {
     });
 
     if (error) {
-      Alert.alert('Login Failed', error.message);
+      Alert.alert(t('common.error'), error.message);
       setLoading(false);
     }
   };
@@ -49,8 +51,8 @@ export const LoginScreen = ({ navigation }: any) => {
               <View style={styles.logoContainer}>
                 <Ionicons name="flash" size={40} color={COLORS.primary} />
               </View>
-              <Text style={styles.title}>Welcome Back</Text>
-              <Text style={styles.subtitle}>Sign in to continue your progress</Text>
+              <Text style={styles.title}>{t('auth.welcome_back')}</Text>
+              <Text style={styles.subtitle}>{t('auth.signin_desc')}</Text>
             </View>
 
             <View style={styles.form}>
@@ -60,7 +62,7 @@ export const LoginScreen = ({ navigation }: any) => {
                 </View>
                 <TextInput
                   style={styles.input}
-                  placeholder="Email Address"
+                  placeholder={t('auth.email')}
                   placeholderTextColor={COLORS.darkGray}
                   value={email}
                   onChangeText={setEmail}
@@ -75,7 +77,7 @@ export const LoginScreen = ({ navigation }: any) => {
                 </View>
                 <TextInput
                   style={styles.input}
-                  placeholder="Password"
+                  placeholder={t('auth.password')}
                   placeholderTextColor={COLORS.darkGray}
                   value={password}
                   onChangeText={setPassword}
@@ -91,20 +93,20 @@ export const LoginScreen = ({ navigation }: any) => {
               </View>
 
               <TouchableOpacity style={styles.forgotBtn}>
-                <Text style={styles.forgotText}>Forgot Password?</Text>
+                <Text style={styles.forgotText}>{t('auth.forgot_pass')}</Text>
               </TouchableOpacity>
 
               <Button
-                title={loading ? "Signing in..." : "Login"}
+                title={loading ? t('common.loading') : t('auth.login')}
                 onPress={handleLogin}
                 disabled={loading}
                 style={styles.loginBtn}
               />
 
               <View style={styles.footer}>
-                <Text style={styles.footerText}>Don't have an account? </Text>
+                <Text style={styles.footerText}>{t('auth.no_account_text')} </Text>
                 <TouchableOpacity onPress={() => navigation.navigate('SignUp')}>
-                  <Text style={styles.signUpLink}>Sign Up</Text>
+                  <Text style={styles.signUpLink}>{t('auth.signup')}</Text>
                 </TouchableOpacity>
               </View>
             </View>

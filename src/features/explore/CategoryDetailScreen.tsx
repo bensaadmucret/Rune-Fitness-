@@ -6,9 +6,11 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
+import { useTranslation } from 'react-i18next';
 import { MOCK_CATEGORIES, getWorkoutsByCategory, Workout } from '../../utils/mockData';
 
 export const CategoryDetailScreen = ({ route, navigation }: any) => {
+  const { t } = useTranslation();
   const { categoryId } = route.params;
   const category = MOCK_CATEGORIES.find(c => c.id === categoryId);
   const workouts = getWorkoutsByCategory(categoryId);
@@ -16,7 +18,7 @@ export const CategoryDetailScreen = ({ route, navigation }: any) => {
   if (!category) {
     return (
       <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
-        <Text style={{ color: COLORS.text, fontSize: 18 }}>Category not found</Text>
+        <Text style={{ color: COLORS.text, fontSize: 18 }}>{t('tabs.category_not_found')}</Text>
       </View>
     );
   }
@@ -45,7 +47,7 @@ export const CategoryDetailScreen = ({ route, navigation }: any) => {
       {/* Workout List */}
       <ScrollView contentContainerStyle={styles.list}>
         <Text style={styles.sectionTitle}>
-          {workouts.length} Workout{workouts.length !== 1 ? 's' : ''} Available
+          {workouts.length} {t('tabs.workouts_available')}
         </Text>
 
         {workouts.map((workout) => (
@@ -60,7 +62,7 @@ export const CategoryDetailScreen = ({ route, navigation }: any) => {
               <View style={styles.cardHeader}>
                 <View style={[styles.typeBadge, { backgroundColor: workout.isPremium ? COLORS.warning : COLORS.primary }]}>
                   <Text style={styles.typeText}>
-                    {workout.isPremium ? '⭐ PRO' : workout.type}
+                    {workout.isPremium ? `⭐ ${t('tabs.pro_badge')}` : workout.type}
                   </Text>
                 </View>
                 <Text style={styles.duration}>{workout.duration}</Text>
@@ -74,7 +76,7 @@ export const CategoryDetailScreen = ({ route, navigation }: any) => {
                 </View>
                 <View style={styles.footerItem}>
                   <Ionicons name="barbell-outline" size={14} color={COLORS.textSecondary} />
-                  <Text style={styles.footerText}>{workout.exercises.length} exercises</Text>
+                  <Text style={styles.footerText}>{workout.exercises.length} {t('workout_detail.exercises').toLowerCase()}</Text>
                 </View>
               </View>
             </View>

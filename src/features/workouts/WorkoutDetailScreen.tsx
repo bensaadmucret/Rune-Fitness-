@@ -5,11 +5,15 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/common/Button';
 import { getWorkoutById } from '../../utils/mockData';
 import { useUserStore } from '../../store/userStore';
+import { statsService } from '../../services/statsService';
+import { Alert } from 'react-native';
 
 export const WorkoutDetailScreen = ({ route, navigation }: any) => {
+  const { t } = useTranslation();
   const { workoutId } = route.params;
   const workout = getWorkoutById(workoutId);
   const profile = useUserStore(state => state.profile);
@@ -18,17 +22,45 @@ export const WorkoutDetailScreen = ({ route, navigation }: any) => {
   if (!workout) {
     return (
       <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>  
-        <Text style={{ color: COLORS.text, fontSize: 18 }}>Workout not found</Text>
+        <Text style={{ color: COLORS.text, fontSize: 18 }}>{t('workout_detail.not_found')}</Text>
       </View>
     );
   }
 
-  const handleStart = () => {
+  const handleStart = async () => {
     if (workout.isPremium && !isPremium) {
       navigation.navigate('Paywall');
       return;
     }
-    // Later: start workout timer
+
+    const userId = useUserStore.getState().user?.id;
+    if (!userId) {
+      Alert.alert(t('common.error'), t('auth.login_required'));
+      return;
+    }
+
+    try {
+      // 1. Log workout in Supabase
+      await statsService.logWorkout({
+        user_id: userId,
+        workout_id: workout.id,
+        duration_min: parseInt(workout.duration), // "35 Min" -> 35
+        calories_burned: workout.calories,
+      });
+
+      // 2. Refresh global stats
+      await useUserStore.getState().refreshStats();
+
+      // 3. Feedback
+      Alert.alert(
+        t('common.success'), 
+        t('workout_detail.logged_success'),
+        [{ text: 'OK', onPress: () => navigation.goBack() }]
+      );
+    } catch (error) {
+      console.error('Error logging workout:', error);
+      Alert.alert(t('common.error'), t('workout_detail.log_failed'));
+    }
   };
 
   return (
@@ -54,24 +86,24 @@ export const WorkoutDetailScreen = ({ route, navigation }: any) => {
           <View style={styles.statItem}>
             <Ionicons name="time-outline" size={22} color={COLORS.primary} />
             <Text style={styles.statValue}>{workout.duration}</Text>
-            <Text style={styles.statLabel}>Duration</Text>
+            <Text style={styles.statLabel}>{t('workout_detail.duration')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.statItem}>
             <Ionicons name="flame-outline" size={22} color={COLORS.warning} />
             <Text style={styles.statValue}>{workout.calories}</Text>
-            <Text style={styles.statLabel}>Calories</Text>
+            <Text style={styles.statLabel}>{t('workout_detail.calories')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.statItem}>
             <Ionicons name="barbell-outline" size={22} color={COLORS.error} />
             <Text style={styles.statValue}>{workout.exercises.length}</Text>
-            <Text style={styles.statLabel}>Exercises</Text>
+            <Text style={styles.statLabel}>{t('workout_detail.exercises')}</Text>
           </View>
         </View>
 
         {/* Description */}
-        <Text style={styles.sectionTitle}>About</Text>
+        <Text style={styles.sectionTitle}>{t('workout_detail.about')}</Text>
         <Text style={styles.description}>{workout.description}</Text>
 
         {/* Tags */}
@@ -87,7 +119,7 @@ export const WorkoutDetailScreen = ({ route, navigation }: any) => {
         </View>
 
         {/* Exercise List */}
-        <Text style={styles.sectionTitle}>Exercises</Text>
+        <Text style={styles.sectionTitle}>{t('workout_detail.exercises')}</Text>
         {workout.exercises.map((ex, index) => (
           <View key={ex.id} style={styles.exerciseRow}>
             <View style={styles.exerciseNum}>
@@ -107,7 +139,7 @@ export const WorkoutDetailScreen = ({ route, navigation }: any) => {
           <View style={styles.premiumNotice}>
             <Ionicons name="lock-closed" size={18} color={COLORS.warning} />
             <Text style={styles.premiumNoticeText}>
-              This workout requires Rune Pro
+              {t('premium.requires_pro')}
             </Text>
           </View>
         )}
@@ -116,7 +148,7 @@ export const WorkoutDetailScreen = ({ route, navigation }: any) => {
       {/* Bottom CTA */}
       <View style={styles.ctaContainer}>
         <Button
-          title={workout.isPremium && !isPremium ? '🔒  Upgrade to Pro' : '▶  Start Workout'}
+          title={workout.isPremium && !isPremium ? `🔒  ${t('premium.upgrade')}` : `▶  ${t('workout_detail.start')}`}
           onPress={handleStart}
           style={styles.ctaButton}
           textStyle={styles.ctaText}
