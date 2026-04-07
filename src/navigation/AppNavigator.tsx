@@ -6,7 +6,7 @@ import { COLORS } from '../utils/constants';
 import { DashboardScreen } from '../features/dashboard/DashboardScreen';
 import { ExploreScreen } from '../features/explore/ExploreScreen';
 import { ScheduleScreen } from '../features/schedule/ScheduleScreen';
-import { VeloAIScreen } from '../features/veloai/VeloAIScreen';
+import { RuneAIScreen } from '../features/runeai/RuneAIScreen';
 import { MoreScreen } from '../features/premium/MoreScreen';
 
 const Tab = createBottomTabNavigator();
@@ -66,7 +66,7 @@ export const AppNavigator = () => {
       />
       <Tab.Screen 
         name="Rune-AI" 
-        component={VeloAIScreen} 
+        component={RuneAIScreen} 
         options={{
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons name="robot-outline" size={24} color={color} />

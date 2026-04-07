@@ -6,7 +6,7 @@ import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
 import { Button } from '../../components/common/Button';
 import { useUserStore } from '../../store/userStore';
 
-export const VeloAIScreen = ({ navigation }: any) => {
+export const RuneAIScreen = ({ navigation }: any) => {
   const profile = useUserStore((state) => state.profile);
   const isPremium = profile?.is_premium || false;
 
